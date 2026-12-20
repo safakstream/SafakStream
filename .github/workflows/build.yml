@@ -35,8 +35,7 @@ jobs:
       - name: Build plugins
         run: |
           cd src
-          chmod +x gradlew
-          ./gradlew make makePluginsJson --no-daemon
+          gradle make makePluginsJson --no-daemon
           mkdir -p $GITHUB_WORKSPACE/builds
           cp **/build/*.cs3 $GITHUB_WORKSPACE/builds/ || true
           cp build/plugins.json $GITHUB_WORKSPACE/builds/ || true
