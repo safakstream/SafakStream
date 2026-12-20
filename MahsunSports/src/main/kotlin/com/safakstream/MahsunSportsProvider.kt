@@ -25,6 +25,9 @@ class MahsunSportsProvider : MainAPI() {
         "https://andro.lordy267.click/checklist/"
     )
 
+    // Yedek poster (site logosu)
+    private val defaultPoster = "https://mahsunsports66.xyz/favicon.ico"
+
     private val mapper = ObjectMapper().registerKotlinModule().apply {
         configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true)
     }
@@ -60,10 +63,13 @@ class MahsunSportsProvider : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        // URL'den id'yi çıkarıp başlık olarak kullanıyoruz
+        val id = Regex("""[?&]id=([^&]+)""").find(url)?.groupValues?.get(1) ?: "Canlı Yayın"
         return newLiveStreamLoadResponse(
-            name = "Canlı Yayın",
+            name = id,
             url = url,
-            dataUrl = url
+            dataUrl = url,
+            posterUrl = defaultPoster
         )
     }
 
@@ -79,7 +85,8 @@ class MahsunSportsProvider : MainAPI() {
             newLiveSearchResponse(
                 name = displayName,
                 url = url,
-                type = TvType.Live
+                type = TvType.Live,
+                posterUrl = defaultPoster
             )
         }
     }
