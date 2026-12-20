@@ -24,22 +24,16 @@ allprojects {
     }
 }
 
-fun Project.cloudstream(configuration: CloudstreamExtension.() -> Unit) =
-    extensions.getByName("cloudstream").configuration()
-
-fun Project.android(configuration: BaseExtension.() -> Unit) =
-    extensions.getByName("android").configuration()
-
 subprojects {
     apply(plugin = "com.android.library")
     apply(plugin = "kotlin-android")
     apply(plugin = "com.lagradost.cloudstream3.gradle")
 
-    cloudstream {
+    extensions.configure<CloudstreamExtension>("cloudstream") {
         setRepo(System.getenv("GITHUB_REPOSITORY") ?: "safakstream/SafakStream")
     }
 
-    android {
+    extensions.configure<BaseExtension>("android") {
         namespace = "com.safakstream"
         defaultConfig {
             minSdk = 21
@@ -73,6 +67,6 @@ subprojects {
     }
 }
 
-task("clean") {
+tasks.register("clean", Delete::class) {
     delete(rootProject.layout.buildDirectory)
 }
