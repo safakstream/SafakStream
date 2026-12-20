@@ -16,7 +16,9 @@ jobs:
         with:
           path: src
 
-      - uses: actions/checkout@v4
+      - name: Checkout builds branch (if exists)
+        uses: actions/checkout@v4
+        continue-on-error: true
         with:
           ref: builds
           path: builds
@@ -42,8 +44,11 @@ jobs:
       - name: Push to builds branch
         run: |
           cd $GITHUB_WORKSPACE/builds
+          git init
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git add .
           git commit -m "Build $GITHUB_SHA" || exit 0
-          git push
+          git branch -M builds
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin builds
