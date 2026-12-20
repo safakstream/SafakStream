@@ -60,10 +60,11 @@ class MahsunSportsProvider : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
-        return newLiveLoadResponse(
+        return LiveStreamLoadResponse(
             name = "Canlı Yayın",
             url = url,
             apiName = this.name,
+            dataUrl = url,
             type = TvType.Live
         )
     }
