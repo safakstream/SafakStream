@@ -1,3 +1,5 @@
+version = 1
+
 cloudstream {
     description = "MahsunSports - Canlı spor yayınları (futbol, basketbol, tenis, TV kanalları)"
     authors = listOf("safakstream")

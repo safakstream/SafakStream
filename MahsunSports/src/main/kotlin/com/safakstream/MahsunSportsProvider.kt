@@ -1,5 +1,6 @@
 package com.safakstream
 
+import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
@@ -24,7 +25,9 @@ class MahsunSportsProvider : MainAPI() {
         "https://andro.lordy267.click/checklist/"
     )
 
-    private val mapper = ObjectMapper().registerKotlinModule()
+    private val mapper = ObjectMapper().registerKotlinModule().apply {
+        configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true)
+    }
 
     override val mainPage = mainPageOf(
         "hepsi" to "Tüm Maçlar",
