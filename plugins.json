@@ -1,10 +1,10 @@
 [
     {
         "iconUrl": "https://mahsunsports66.xyz/favicon.ico",
-        "fileHash": "sha256-6de87bbeee78064b53c08707cc72c8f0f10874ff6e79846e3db956732fa70de7",
+        "fileHash": "sha256-a67540d5f9d11d7458944ded8d4228030c41ab208d5926419c3b7281c7e5c3f9",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/safakstream/SafakStream",
-        "fileSize": 10268,
+        "fileSize": 11508,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -13,7 +13,7 @@
         "tvTypes": [
             "Live"
         ],
-        "version": 2,
+        "version": 3,
         "internalName": "MahsunSports",
         "description": "MahsunSports - Canl\u0131 spor yay\u0131nlar\u0131 (futbol, basketbol, tenis, TV kanallar\u0131)",
         "url": "https://raw.githubusercontent.com/safakstream/SafakStream/builds/MahsunSports.cs3",
