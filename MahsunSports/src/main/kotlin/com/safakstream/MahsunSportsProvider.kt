@@ -65,12 +65,13 @@ class MahsunSportsProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse {
         val id = Regex("""[?&]id=([^&]+)""").find(url)?.groupValues?.get(1) ?: "Canlı Yayın"
-        return newLiveStreamLoadResponse(
+        val response = newLiveStreamLoadResponse(
             name = id,
             url = url,
-            dataUrl = url,
-            posterUrl = defaultPoster
+            dataUrl = url
         )
+        response.posterUrl = defaultPoster
+        return response
     }
 
     private fun parseItems(script: String, varName: String): List<SearchResponse> {
@@ -82,12 +83,13 @@ class MahsunSportsProvider : MainAPI() {
             val url = item["url"] as? String ?: return@mapNotNull null
             val time = item["time"] as? String
             val displayName = if (!time.isNullOrBlank()) "$time · $title" else title
-            newLiveSearchResponse(
+            val response = newLiveSearchResponse(
                 name = displayName,
                 url = url,
-                type = TvType.Live,
-                posterUrl = defaultPoster
+                type = TvType.Live
             )
+            response.posterUrl = defaultPoster
+            response
         }
     }
 
