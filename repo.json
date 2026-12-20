@@ -1,0 +1,8 @@
+{
+  "name": "SafakStream",
+  "description": "SafakStream CloudStream eklentileri",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/safakstream/SafakStream/builds/plugins.json"
+  ]
+}
