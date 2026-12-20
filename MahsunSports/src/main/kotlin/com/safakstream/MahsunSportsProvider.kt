@@ -25,7 +25,8 @@ class MahsunSportsProvider : MainAPI() {
         "https://andro.lordy267.click/checklist/"
     )
 
-    private val defaultPoster = "https://mahsunsports66.xyz/favicon.ico"
+    // Siyah arka plan, turuncu MahsunSports yazısı
+    private val defaultPoster = "https://placehold.co/600x900/000000/FF8C00.png?text=MahsunSports&font=montserrat"
 
     private val mapper = ObjectMapper().registerKotlinModule().apply {
         configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true)
@@ -49,6 +50,24 @@ class MahsunSportsProvider : MainAPI() {
         "hepsi" to "karsilasmalar"
     )
 
+    private fun encodeMeta(text: String): String {
+        return android.util.Base64.encodeToString(
+            text.toByteArray(Charsets.UTF_8),
+            android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING
+        )
+    }
+
+    private fun decodeMeta(text: String): String {
+        return try {
+            String(
+                android.util.Base64.decode(text, android.util.Base64.URL_SAFE),
+                Charsets.UTF_8
+            )
+        } catch (_: Exception) {
+            text
+        }
+    }
+
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val script = app.get(scriptUrl).text
         val varName = categoryMap[request.data]
@@ -65,12 +84,17 @@ class MahsunSportsProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse {
         val id = Regex("""[?&]id=([^&]+)""").find(url)?.groupValues?.get(1) ?: "Canlı Yayın"
+        val title = Regex("""[?&]t=([^&]+)""").find(url)?.groupValues?.get(1)?.let { decodeMeta(it) } ?: id
+        val plot = Regex("""[?&]p=([^&]+)""").find(url)?.groupValues?.get(1)?.let { decodeMeta(it) }
+            ?: "MahsunSports canlı spor yayını"
+
         val response = newLiveStreamLoadResponse(
-            name = id,
+            name = title,
             url = url,
             dataUrl = url
         )
         response.posterUrl = defaultPoster
+        response.plot = plot
         return response
     }
 
@@ -78,14 +102,32 @@ class MahsunSportsProvider : MainAPI() {
         val regex = Regex("""(?:const|var|let)\s+$varName\s*=\s*(\[[\s\S]*?\]);""")
         val json = regex.find(script)?.groupValues?.get(1) ?: return emptyList()
         val list = mapper.readValue<List<Map<String, Any?>>>(json)
+        val isChannel = varName == "channels"
+
         return list.mapNotNull { item ->
             val title = item["title"] as? String ?: return@mapNotNull null
             val url = item["url"] as? String ?: return@mapNotNull null
             val time = item["time"] as? String
+            val league = item["league"] as? String
+            val live = (item["live"] as? Boolean) ?: isChannel
+
             val displayName = if (!time.isNullOrBlank()) "$time · $title" else title
+
+            val plotParts = mutableListOf<String>()
+            if (isChannel) {
+                plotParts.add("Kategori: 7/24 TV Kanalı")
+                plotParts.add("Durum: CANLI")
+            } else {
+                if (!time.isNullOrBlank()) plotParts.add("Saat: $time")
+                if (!league.isNullOrBlank()) plotParts.add("Lig: $league")
+                plotParts.add(if (live) "Durum: CANLI" else "Durum: Bekliyor")
+            }
+            val plotText = plotParts.joinToString(" • ")
+
+            val fullUrl = "$url&t=${encodeMeta(displayName)}&p=${encodeMeta(plotText)}"
             val response = newLiveSearchResponse(
                 name = displayName,
-                url = url,
+                url = fullUrl,
                 type = TvType.Live
             )
             response.posterUrl = defaultPoster
