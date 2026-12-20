@@ -6,6 +6,7 @@ import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
+import com.lagradost.cloudstream3.utils.Qualities
 
 class MahsunSportsProvider : MainAPI() {
     override var mainUrl = "https://mahsunsports66.xyz"
@@ -64,10 +65,9 @@ class MahsunSportsProvider : MainAPI() {
             val url = item["url"] as? String ?: return@mapNotNull null
             val time = item["time"] as? String
             val displayName = if (!time.isNullOrBlank()) "$time · $title" else title
-            LiveSearchResponse(
+            newLiveSearchResponse(
                 name = displayName,
                 url = url,
-                apiName = this.name,
                 type = TvType.Live
             )
         }
@@ -96,11 +96,13 @@ class MahsunSportsProvider : MainAPI() {
                     val response = app.get(m3u8Url)
                     if (response.isSuccessful && response.text.contains("#EXTM3U")) {
                         callback.invoke(
-                            newExtractorLink(
+                            ExtractorLink(
                                 source = this.name,
                                 name = this.name,
                                 url = m3u8Url,
-                                type = ExtractorLinkType.M3U8
+                                referer = "",
+                                type = ExtractorLinkType.M3U8,
+                                quality = Qualities.Unknown.value
                             )
                         )
                         return true
