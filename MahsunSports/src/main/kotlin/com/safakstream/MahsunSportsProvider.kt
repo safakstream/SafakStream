@@ -25,7 +25,6 @@ class MahsunSportsProvider : MainAPI() {
         "https://andro.lordy267.click/checklist/"
     )
 
-    // Yedek poster (site logosu)
     private val defaultPoster = "https://mahsunsports66.xyz/favicon.ico"
 
     private val mapper = ObjectMapper().registerKotlinModule().apply {
@@ -41,17 +40,19 @@ class MahsunSportsProvider : MainAPI() {
         "tv" to "TV Kanalları"
     )
 
+    private val categoryMap = mapOf(
+        "futbol" to "futbolMatches",
+        "basketbol" to "basketbolMatches",
+        "voleybol" to "voleybolMatches",
+        "tenis" to "tenisMatches",
+        "tv" to "channels",
+        "hepsi" to "karsilasmalar"
+    )
+
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val script = app.get(scriptUrl).text
-        val items = when (request.data) {
-            "futbol" -> parseItems(script, "futbolMatches")
-            "basketbol" -> parseItems(script, "basketbolMatches")
-            "voleybol" -> parseItems(script, "voleybolMatches")
-            "tenis" -> parseItems(script, "tenisMatches")
-            "tv" -> parseItems(script, "channels")
-            "hepsi" -> parseItems(script, "karsilasmalar")
-            else -> emptyList()
-        }
+        val varName = categoryMap[request.data]
+        val items = if (varName != null) parseItems(script, varName) else emptyList()
         return newHomePageResponse(request.name, items)
     }
 
@@ -63,7 +64,6 @@ class MahsunSportsProvider : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
-        // URL'den id'yi çıkarıp başlık olarak kullanıyoruz
         val id = Regex("""[?&]id=([^&]+)""").find(url)?.groupValues?.get(1) ?: "Canlı Yayın"
         return newLiveStreamLoadResponse(
             name = id,

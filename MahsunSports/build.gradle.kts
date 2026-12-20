@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "MahsunSports - Canlı spor yayınları (futbol, basketbol, tenis, TV kanalları)"
