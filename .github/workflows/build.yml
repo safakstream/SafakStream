@@ -13,6 +13,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - uses: actions/checkout@v4
+        with:
+          ref: builds
+          path: builds
 
       - uses: actions/setup-java@v4
         with:
@@ -24,11 +31,19 @@ jobs:
           gradle-version: 8.9
 
       - name: Build plugins
-        run: gradle make --no-daemon
+        run: |
+          cd src
+          chmod +x gradlew
+          ./gradlew make makePluginsJson --no-daemon
+          mkdir -p $GITHUB_WORKSPACE/builds
+          cp **/build/*.cs3 $GITHUB_WORKSPACE/builds/ || true
+          cp build/plugins.json $GITHUB_WORKSPACE/builds/ || true
 
       - name: Push to builds branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./builds
-          publish_branch: builds
+        run: |
+          cd $GITHUB_WORKSPACE/builds
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add .
+          git commit -m "Build $GITHUB_SHA" || exit 0
+          git push
