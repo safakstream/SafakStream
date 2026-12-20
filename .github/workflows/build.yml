@@ -49,5 +49,5 @@ jobs:
           git add .
           git commit -m "Build $GITHUB_SHA" || exit 0
           git branch -M builds
-          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           git push -f origin builds
