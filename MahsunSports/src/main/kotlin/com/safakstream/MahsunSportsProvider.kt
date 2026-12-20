@@ -59,6 +59,15 @@ class MahsunSportsProvider : MainAPI() {
         return all.filter { it.name.contains(query, ignoreCase = true) }
     }
 
+    override suspend fun load(url: String): LoadResponse {
+        return newLiveLoadResponse(
+            name = "Canlı Yayın",
+            url = url,
+            apiName = this.name,
+            type = TvType.Live
+        )
+    }
+
     private fun parseItems(script: String, varName: String): List<SearchResponse> {
         val regex = Regex("""(?:const|var|let)\s+$varName\s*=\s*(\[[\s\S]*?\]);""")
         val json = regex.find(script)?.groupValues?.get(1) ?: return emptyList()
