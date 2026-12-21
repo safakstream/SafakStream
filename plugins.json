@@ -18,5 +18,25 @@
         "description": "MahsunSports - Canl\u0131 spor yay\u0131nlar\u0131 (futbol, basketbol, tenis, TV kanallar\u0131)",
         "url": "https://raw.githubusercontent.com/safakstream/SafakStream/builds/MahsunSports.cs3",
         "name": "MahsunSports"
+    },
+    {
+        "fileHash": "sha256-f84f0076fc975c2c6c2cf6c8f10ac655df3c0f59cc04def2fd94f1bd9744f648",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/safakstream/SafakStream",
+        "fileSize": 17065,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "safakstream"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "SelcukFlix",
+        "description": "SelcukFlix - Film ve dizi platformu",
+        "url": "https://raw.githubusercontent.com/safakstream/SafakStream/builds/SelcukFlix.cs3",
+        "name": "SelcukFlix"
     }
 ]
