@@ -1,5 +1,25 @@
 [
     {
+        "fileHash": "sha256-b2878d767e17869c8ab28c3e341a8c0f7a1185687f56421be0184d29e69af4f7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/safakstream/SafakStream",
+        "fileSize": 14728,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "safakstream"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "DiziBal",
+        "description": "DiziBal - Film, dizi ve anime platformu",
+        "url": "https://raw.githubusercontent.com/safakstream/SafakStream/builds/DiziBal.cs3",
+        "name": "DiziBal"
+    },
+    {
         "iconUrl": "https://mahsunsports66.xyz/favicon.ico",
         "fileHash": "sha256-a67540d5f9d11d7458944ded8d4228030c41ab208d5926419c3b7281c7e5c3f9",
         "apiVersion": 1,
