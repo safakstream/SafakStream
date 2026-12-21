@@ -5,3 +5,8 @@ local.properties
 **/local.properties
 .idea/
 *.iml
+
+# DiziBal geçici inceleme dosyaları
+dizibal_*.html
+dizibal_*.js
+dizibal_headers.txt
