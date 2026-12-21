@@ -14,3 +14,4 @@ pluginManagement {
 }
 rootProject.name = "SafakStream"
 include(":MahsunSports")
+include(":SelcukFlix")
