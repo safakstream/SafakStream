@@ -1,5 +1,26 @@
 [
     {
+        "iconUrl": "https://dizifilmizle.to/favicon.ico",
+        "fileHash": "sha256-8411ab3b8ca814f56cde81bafddefb0403c7cb6c1c9eabcbd52aa09241dc1ae0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/safakstream/SafakStream",
+        "fileSize": 22617,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "safakstream"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "DiziFilmizle",
+        "description": "DiziFilmizle - Film ve yabanc\u0131 dizi izle",
+        "url": "https://raw.githubusercontent.com/safakstream/SafakStream/builds/DiziFilmizle.cs3",
+        "name": "DiziFilmizle"
+    },
+    {
         "iconUrl": "https://mahsunsports66.xyz/favicon.ico",
         "fileHash": "sha256-a67540d5f9d11d7458944ded8d4228030c41ab208d5926419c3b7281c7e5c3f9",
         "apiVersion": 1,
