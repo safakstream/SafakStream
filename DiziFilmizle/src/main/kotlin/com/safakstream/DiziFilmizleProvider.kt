@@ -321,7 +321,6 @@ class DiziFilmizleProvider : MainAPI() {
         )
 
         return newMovieLoadResponse(
-            this,
             title,
             pageUrl,
             TvType.Movie,
@@ -419,7 +418,6 @@ class DiziFilmizleProvider : MainAPI() {
         }
 
         return newTvSeriesLoadResponse(
-            this,
             title,
             pageUrl,
             TvType.TvSeries,
