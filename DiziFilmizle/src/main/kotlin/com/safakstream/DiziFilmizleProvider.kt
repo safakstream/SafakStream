@@ -306,6 +306,7 @@ class DiziFilmizleProvider : MainAPI() {
         if (title.isBlank()) return null
 
         val parts = movie.path("parts")
+
         val players = parts.mapNotNull { part ->
             part.path("url").asText(null)
                 ?.takeIf { it.isNotBlank() }
@@ -448,6 +449,7 @@ class DiziFilmizleProvider : MainAPI() {
 
         var derived = ByteArray(0)
         var block = ByteArray(0)
+
         val passwordBytes = password.toByteArray(Charsets.UTF_8)
 
         while (derived.size < 48) {
@@ -514,7 +516,6 @@ class DiziFilmizleProvider : MainAPI() {
 
                 val password = match.groupValues[2]
                 val encrypted = mapper.readTree(match.groupValues[4])
-
                 val playerData = decryptPlayer(password, encrypted)
 
                 val videoUrl = playerData.path("video_location")
@@ -541,15 +542,28 @@ class DiziFilmizleProvider : MainAPI() {
 
                 callback(link)
 
+                // Vidmixi altyazı adreslerini mutlak URL'ye çevir.
                 val subtitles = playerData.path("strSubtitles")
 
                 if (subtitles.isArray) {
                     for (subtitle in subtitles) {
-                        val subtitleUrl = sequenceOf(
+                        val rawSubtitleUrl = sequenceOf(
                             "file", "url", "src", "subtitle_url"
                         ).map {
                             subtitle.path(it).asText("")
                         }.firstOrNull { it.isNotBlank() } ?: continue
+
+                        val subtitleUrl = when {
+                            rawSubtitleUrl.startsWith("http://") ||
+                            rawSubtitleUrl.startsWith("https://") ->
+                                rawSubtitleUrl
+
+                            rawSubtitleUrl.startsWith("/") ->
+                                "https://vidmixi.com$rawSubtitleUrl"
+
+                            else ->
+                                "https://vidmixi.com/$rawSubtitleUrl"
+                        }
 
                         val subtitleLanguage = sequenceOf(
                             "label", "language", "lang", "name"
